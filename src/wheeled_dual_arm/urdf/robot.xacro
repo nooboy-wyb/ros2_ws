@@ -12,11 +12,11 @@
   <!-- ============ 底盘 ============ -->
   <link name="base_link">
     <visual>
-      <geometry><box size="0.5 0.3 0.2"/></geometry>
+      <geometry><box size="0.5 0.2 0.2"/></geometry>
       <material name="orange"/>
     </visual>
     <collision>
-      <geometry><box size="0.5 0.3 0.2"/></geometry>
+      <geometry><box size="0.5 0.2 0.2"/></geometry>
     </collision>
     <inertial>
       <mass value="8.0"/>
@@ -28,10 +28,12 @@
   <xacro:macro name="wheel" params="name x y">
     <link name="${name}_wheel_link">
       <visual>
+        <origin xyz="0 0 0" rpy="1.5708 0 0"/>
         <geometry><cylinder radius="0.1" length="0.05"/></geometry>
         <material name="black"/>
       </visual>
       <collision>
+        <origin xyz="0 0 0" rpy="1.5708 0 0"/>
         <geometry><cylinder radius="0.1" length="0.05"/></geometry>
       </collision>
       <inertial>
@@ -78,11 +80,11 @@
   <!-- ============ 躯干 ============ -->
   <link name="torso_link">
     <visual>
-      <geometry><box size="0.3 0.18 0.35"/></geometry>
+      <geometry><box size="0.3 0.12 0.55"/></geometry>
       <material name="gray"/>
     </visual>
     <collision>
-      <geometry><box size="0.3 0.18 0.35"/></geometry>
+      <geometry><box size="0.3 0.12 0.55"/></geometry>
     </collision>
     <inertial>
       <mass value="2.0"/>
@@ -92,17 +94,17 @@
   <joint name="base_torso_joint" type="fixed">
     <parent link="base_link"/>
     <child link="torso_link"/>
-    <origin xyz="0 0 0.275" rpy="0 0 0"/>
+    <origin xyz="0 0 0.375" rpy="0 0 0"/>
   </joint>
 
   <!-- ============ 头部 ============ -->
   <link name="head_link">
     <visual>
-      <geometry><box size="0.16 0.16 0.16"/></geometry>
+      <geometry><box size="0.14 0.14 0.14"/></geometry>
       <material name="blue"/>
     </visual>
     <collision>
-      <geometry><box size="0.16 0.16 0.16"/></geometry>
+      <geometry><box size="0.14 0.14 0.14"/></geometry>
     </collision>
     <inertial>
       <mass value="0.5"/>
@@ -155,16 +157,18 @@
     <joint name="${link_prefix}arm_mount_joint" type="fixed">
       <parent link="torso_link"/>
       <child link="${link_prefix}arm_mount_link"/>
-      <origin xyz="0 ${y_sign*0.11} 0.145" rpy="0 0 0"/>
+      <origin xyz="0 ${y_sign*0.13} 0.34" rpy="0 0 0"/>
     </joint>
 
     <!-- 肩部旋转 pan -->
     <link name="${link_prefix}shoulder_link">
       <visual>
+        <origin xyz="0 0 0.04"/>
         <geometry><box size="0.08 0.08 0.08"/></geometry>
         <material name="blue"/>
       </visual>
       <collision>
+        <origin xyz="0 0 0.04"/>
         <geometry><box size="0.08 0.08 0.08"/></geometry>
       </collision>
       <inertial>
@@ -177,17 +181,19 @@
       <child link="${link_prefix}shoulder_link"/>
       <origin xyz="0 0 0.04" rpy="0 0 0"/>
       <axis xyz="0 0 1"/>
-      <limit lower="-${M_PI}" upper="${M_PI}" effort="20.0" velocity="1.0"/>
+      <limit lower="-${M_PI/2}" upper="${M_PI/2}" effort="20.0" velocity="1.0"/>
       <dynamics damping="1.0"/>
     </joint>
 
     <!-- 肩部俯仰 pitch -->
     <link name="${link_prefix}upper_arm_link">
       <visual>
+        <origin xyz="0 0 -0.125"/>
         <geometry><box size="0.06 0.06 0.25"/></geometry>
         <material name="gray"/>
       </visual>
       <collision>
+        <origin xyz="0 0 -0.125"/>
         <geometry><box size="0.06 0.06 0.25"/></geometry>
       </collision>
       <inertial>
@@ -207,10 +213,12 @@
     <!-- 肘部 -->
     <link name="${link_prefix}forearm_link">
       <visual>
+        <origin xyz="0 0 -0.1"/>
         <geometry><box size="0.05 0.05 0.2"/></geometry>
         <material name="orange"/>
       </visual>
       <collision>
+        <origin xyz="0 0 -0.1"/>
         <geometry><box size="0.05 0.05 0.2"/></geometry>
       </collision>
       <inertial>
@@ -230,10 +238,12 @@
     <!-- 手腕 -->
     <link name="${link_prefix}hand_link">
       <visual>
+        <origin xyz="0 0 -0.025"/>
         <geometry><box size="0.05 0.1 0.05"/></geometry>
         <material name="gray"/>
       </visual>
       <collision>
+        <origin xyz="0 0 -0.025"/>
         <geometry><box size="0.05 0.1 0.05"/></geometry>
       </collision>
       <inertial>

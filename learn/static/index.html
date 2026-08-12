@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>寻路算法可视化实验室</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<header>
+  <h1>寻路算法可视化实验室</h1>
+  <div class="controls">
+    <div class="tools">
+      <button id="tool-start"   class="tool active">起点</button>
+      <button id="tool-goal"    class="tool">终点</button>
+      <button id="tool-draw"    class="tool">画障碍</button>
+      <button id="tool-eraser"  class="tool">擦除</button>
+    </div>
+    <select id="algo">
+      <option value="astar">A*（推荐）</option>
+      <option value="dijkstra">Dijkstra 迪杰斯特拉</option>
+      <option value="greedy">贪心最佳优先</option>
+      <option value="bfs">BFS 广度优先</option>
+      <option value="dfs">DFS 深度优先</option>
+      <option value="rrt">RRT 快速随机扩展树</option>
+      <option value="rrt_star">RRT*（最优版）</option>
+    </select>
+    <button id="run" class="primary">▶ 开始寻路</button>
+    <button id="playpause" disabled>⏸ 暂停</button>
+    <button id="clear">清除结果</button>
+    <button id="reset">重置地图</button>
+    <label class="speed">速度
+      <input type="range" id="speed" min="1" max="120" value="40">
+    </label>
+  </div>
+  <div id="stats" class="stats">
+    <span class="stat" id="l-explored">已探索: <b id="s-explored">0</b></span>
+    <span class="stat" id="l-path">路径长度: <b id="s-path">-</b></span>
+    <span class="stat" id="l-frontier">最大前沿: <b id="s-frontier">0</b></span>
+  </div>
+</header>
+
+<main>
+  <canvas id="grid"></canvas>
+</main>
+
+<footer>
+  <div class="tips">
+    <span><i class="dot" style="background:#22c55e"></i>起点</span>
+    <span><i class="dot" style="background:#ef4444"></i>终点</span>
+    <span><i class="dot" style="background:#fbbf24"></i>待选(前沿)</span>
+    <span><i class="dot" style="background:#93c5fd"></i>已探索</span>
+    <span><i class="dot" style="background:#7c3aed"></i>最终路径(线)</span>
+    <span><i class="dot" style="background:#1f2937"></i>障碍物</span>
+  </div>
+  <p class="hint">
+    操作：选「起点」点一格设起点 → 自动切到「终点」再点一格设终点 → 自动切到「画障碍」可点击/拖动添加障碍；
+    右键或「擦除」可删除障碍。设好起点终点后选算法、点「开始寻路」，所有算法都以栅格格子展示搜索过程，
+    寻路成功后再画出紫色路径线。
+  </p>
+</footer>
+
+<script src="app.js"></script>
+</body>
+</html>

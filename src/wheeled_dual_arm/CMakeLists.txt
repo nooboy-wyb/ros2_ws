@@ -11,4 +11,9 @@ install(DIRECTORY urdf launch config
   DESTINATION share/${PROJECT_NAME}
 )
 
+install(PROGRAMS scripts/wheel_driver.py
+  DESTINATION lib/${PROJECT_NAME}
+  RENAME wheel_driver
+)
+
 ament_package()

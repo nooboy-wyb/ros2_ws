@@ -1,39 +1,185 @@
 Panels:
   - Class: rviz_common/Displays
+    Help Height: 70
     Name: Displays
+    Property Tree Widget:
+      Expanded:
+        - /RobotModel1/Description Topic1
+        - /TF1
+        - /TF1/Status1
+      Splitter Ratio: 0.5
+    Tree Height: 227
   - Class: rviz_common/Views
+    Expanded:
+      - /Current View1
     Name: Views
-    Views:
-      - Class: rviz_default_plugins/Orbit
-        Name: Orbit
-        Target Frame: base_link
-        Distance: 3.0
-
+    Splitter Ratio: 0.5
 Visualization Manager:
+  Class: ""
   Displays:
-    - Class: rviz_default_plugins/Grid
+    - Alpha: 0.5
+      Cell Size: 1
+      Class: rviz_default_plugins/Grid
+      Color: 160; 160; 164
+      Enabled: true
+      Line Style:
+        Line Width: 0.029999999329447746
+        Value: Lines
       Name: Grid
-      Enabled: true
-    - Class: rviz_default_plugins/RobotModel
-      Name: RobotModel
-      Enabled: true
-      Description Topic:
-        Topic:
-          Depth: 5
-          Durability Policy: Volatile
-          History Policy: Keep Last
-          Reliability Policy: Reliable
-          Value: /robot_description
-      Visual Enabled: true
+      Normal Cell Count: 0
+      Offset:
+        X: 0
+        Y: 0
+        Z: 0
+      Plane: XY
+      Plane Cell Count: 10
+      Reference Frame: <Fixed Frame>
+      Value: true
+    - Alpha: 1
+      Class: rviz_default_plugins/RobotModel
       Collision Enabled: false
+      Description File: ""
+      Description Source: Topic
+      Description Topic:
+        Depth: 5
+        Durability Policy: Transient Local
+        History Policy: Keep Last
+        Reliability Policy: Reliable
+        Value: /robot_description
+      Enabled: false
+      Links:
+        All Links Enabled: true
+        Expand Joint Details: false
+        Expand Link Details: false
+        Expand Tree: false
+        Link Tree Style: Links in Alphabetic Order
+      Mass Properties:
+        Inertia: false
+        Mass: false
+      Name: RobotModel
+      TF Prefix: ""
+      Update Interval: 0
+      Value: false
+      Visual Enabled: true
     - Class: rviz_default_plugins/TF
-      Name: TF
       Enabled: true
       Frame Timeout: 15
+      Frames:
+        All Enabled: true
+        base_link:
+          Value: true
+        front_caster_link:
+          Value: true
+        head_link:
+          Value: true
+        left_arm_mount_link:
+          Value: true
+        left_forearm_link:
+          Value: true
+        left_hand_link:
+          Value: true
+        left_shoulder_link:
+          Value: true
+        left_upper_arm_link:
+          Value: true
+        left_wheel_link:
+          Value: true
+        lidar_link:
+          Value: true
+        rear_caster_link:
+          Value: true
+        right_arm_mount_link:
+          Value: true
+        right_forearm_link:
+          Value: true
+        right_hand_link:
+          Value: true
+        right_shoulder_link:
+          Value: true
+        right_upper_arm_link:
+          Value: true
+        right_wheel_link:
+          Value: true
+        torso_link:
+          Value: true
+      Marker Scale: 1
+      Name: TF
+      Show Arrows: true
+      Show Axes: true
+      Show Names: false
+      Tree:
+        base_link:
+          front_caster_link:
+            {}
+          left_wheel_link:
+            {}
+          rear_caster_link:
+            {}
+          right_wheel_link:
+            {}
+          torso_link:
+            head_link:
+              lidar_link:
+                {}
+            left_arm_mount_link:
+              left_shoulder_link:
+                left_upper_arm_link:
+                  left_forearm_link:
+                    left_hand_link:
+                      {}
+            right_arm_mount_link:
+              right_shoulder_link:
+                right_upper_arm_link:
+                  right_forearm_link:
+                    right_hand_link:
+                      {}
+      Update Interval: 0
+      Value: true
+  Enabled: true
   Global Options:
+    Background Color: 48; 48; 48
     Fixed Frame: base_link
     Frame Rate: 30
+  Name: root
   Tools:
     - Class: rviz_default_plugins/MoveCamera
     - Class: rviz_default_plugins/Select
+  Transformation:
+    Current:
+      Class: rviz_default_plugins/TF
   Value: true
+  Views:
+    Current:
+      Class: rviz_default_plugins/Orbit
+      Distance: 2.107301950454712
+      Enable Stereo Rendering:
+        Stereo Eye Separation: 0.05999999865889549
+        Stereo Focal Distance: 1
+        Swap Stereo Eyes: false
+        Value: false
+      Focal Point:
+        X: -0.09372754395008087
+        Y: 0.13760007917881012
+        Z: 0.09361950308084488
+      Focal Shape Fixed Size: true
+      Focal Shape Size: 0.05000000074505806
+      Invert Z Axis: false
+      Name: Current View
+      Near Clip Distance: 0.009999999776482582
+      Pitch: 0.3003999888896942
+      Target Frame: <Fixed Frame>
+      Value: Orbit (rviz_default_plugins)
+      Yaw: 0.9253929257392883
+    Saved: ~
+Window Geometry:
+  Displays:
+    collapsed: false
+  Height: 720
+  Hide Left Dock: false
+  Hide Right Dock: false
+  QMainWindow State: 000000ff00000000fd0000000100000000000001cb00000276fc0200000002fb000000100044006900730070006c006100790073010000003d00000166000000c900fffffffb0000000a0056006900650077007301000001a90000010a000000a400ffffff0000024a0000027600000004000000040000000800000008fc0000000100000002000000010000000a0054006f006f006c00730100000000ffffffff0000000000000000
+  Views:
+    collapsed: false
+  Width: 1051
+  X: 770
+  Y: 208
